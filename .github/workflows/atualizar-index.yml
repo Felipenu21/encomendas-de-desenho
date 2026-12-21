@@ -1,0 +1,17 @@
+name: Atualizar index para a versão retrô
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Substituir index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv -f encomendas-de-desenho.html index.html
+          git add -A
+          git commit -m "Atualizar index.html para a versão retrô com ícones"
+          git push
